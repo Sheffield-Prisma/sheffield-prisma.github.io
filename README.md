@@ -15,6 +15,8 @@ The development command imports citations before starting Astro. After editing t
 
 ## Content
 
+The [Team page](https://sheffield-prisma.github.io/team/) uses the four groups in `src/config.ts`. Set `order` in each member file to control the order within a group. Astro generates a static redirect from `/people/` for existing bookmarks. Use `/team/` for new links.
+
 - Edit the headline and subtitle in `src/config.ts` and the introduction in `src/pages/index.astro`. The original Scholar-Lite image is `src/assets/hero-real.jpg`.
 - Edit `src/content/topics.json` in display order. Each entry needs a unique lowercase hyphenated ID, title, description and objective. A topic automatically gets a card, route, filter and sitemap entry. Give each topic at least one publication. When renaming IDs, also change the corresponding BibTeX topics.
 - Edit `src/content/funding.json` to change the title, funder, period or investigator role shown on Research. Update the postal address in `src/pages/contact.astro`.
@@ -37,6 +39,7 @@ npm run import-bibtex
 npm run lint
 npm run build
 npm run build
+node --test tests/team.test.mjs
 npm run preview
 ```
 

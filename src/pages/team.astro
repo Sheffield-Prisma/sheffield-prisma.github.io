@@ -7,7 +7,7 @@ const team = (await getCollection('team')).sort(
   (a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name)
 );
 ---
-<Layout title="People">
+<Layout title="Team" description="Meet the PRISMA Lab team at the University of Sheffield, including research staff, PhD students and collaborators.">
   {groups.map(group => {
     const members = team.filter(person => person.data.group === group);
     return members.length > 0 && (

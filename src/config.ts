@@ -11,7 +11,7 @@ export const SITE = {
   },
 };
 
-export const nav = ['Home', 'Research', 'Publications', 'People', 'Contact'].map(text => ({
+export const nav = ['Home', 'Research', 'Publications', 'Team', 'Contact'].map(text => ({
   text, link: text === 'Home' ? '/' : `/${text.toLowerCase()}/`,
 }));
 

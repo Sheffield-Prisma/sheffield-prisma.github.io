@@ -9,6 +9,7 @@ export default defineConfig({
   site: 'https://sheffield-prisma.github.io',
   base: '/',
   output: 'static',
+  redirects: { '/people': '/team/' },
   compressHTML: true,
   build: {
     inlineStylesheets: 'always',

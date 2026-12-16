@@ -1,4 +1,4 @@
-# People and favicon sources
+# Team and favicon sources
 
 The following University of Sheffield profile pages identify official portraits. These are source references only. No right to redistribute the photos on GitHub Pages was confirmed. The site uses initials and links to the profiles.
 
