@@ -1,0 +1,22 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PublicationItem from '../../components/PublicationItem.astro';
+import areas from '../../content/topics.json';
+import { publications } from '../../papers';
+
+export function getStaticPaths() {
+  return areas.map(area => ({ params: { slug: area.id }, props: area }));
+}
+const {id, title, description, objective} = Astro.props;
+const papers = await publications(id);
+---
+<Layout title={title} description={description}>
+  <div class="max-w-3xl leading-relaxed text-gray-600">
+    <p class="text-lg">{description}</p>
+    <h2 class="mt-10 mb-4 text-2xl text-gray-900 font-bold">Research challenges and objectives</h2>
+    <p>{objective}</p>
+  </div>
+  <h2 class="mt-12 text-2xl font-bold">Related Publications</h2>
+  {papers.map(entry => <PublicationItem entry={entry} />)}
+  <a href="/research/" class="text-blue-600 hover:underline">← All research areas</a>
+</Layout>

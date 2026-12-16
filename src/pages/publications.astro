@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PublicationItem from '../components/PublicationItem.astro';
+import areas from '../content/topics.json';
+import { publications } from '../papers';
+const papers = await publications();
+---
+<Layout title="Publications">
+  <p class="text-gray-600 mb-6">Selected works by Dr Jefersson Alex dos Santos and collaborators.</p>
+  <div role="group" aria-label="Filter by research topic" class="flex flex-wrap gap-2">
+    {[{id: '', title: 'All'}, ...areas].map(area => (
+      <button data-filter={area.id} aria-pressed={!area.id}
+        class="cursor-pointer text-sm border border-gray-200 px-4 py-2 rounded-full hover:border-blue-600 aria-pressed:bg-blue-600 aria-pressed:text-white">
+        {area.title}
+      </button>
+    ))}
+  </div>
+  {papers.map(entry => <PublicationItem entry={entry} />)}
+</Layout>
+<script>
+  const filters = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const articles = document.querySelectorAll<HTMLElement>('[data-topics]');
+  filters.forEach(button => button.addEventListener('click', () => {
+    const topic = button.dataset.filter;
+    filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    articles.forEach(article => {
+      article.hidden = !!topic && !article.dataset.topics?.split(' ').includes(topic);
+    });
+  }));
+</script>

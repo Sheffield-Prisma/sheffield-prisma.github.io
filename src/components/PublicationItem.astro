@@ -1,0 +1,52 @@
+---
+import { FileText, CodeXml, ExternalLink } from 'lucide-react';
+import Labels from './Labels.astro';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props { entry: CollectionEntry<'publications'> }
+const { entry } = Astro.props;
+const { title, authors, year, venue, links, topics } = entry.data;
+const iconMap: Record<string, typeof FileText> = { pdf: FileText, code: CodeXml, paper: FileText };
+const formatLabel = (key: string) => key === 'pdf' ? 'PDF' : key[0].toUpperCase() + key.slice(1);
+---
+<article id={entry.id} data-topics={topics.join(' ')} class="scroll-mt-24 py-8 border-b border-gray-100 last:border-0 group target:bg-blue-50/40">
+  <div class="flex-grow space-y-2">
+    <!-- Title -->
+    <h3 class="text-lg font-semibold text-gray-900 leading-tight group-hover:text-blue-600 transition-colors">
+      <a href={links.paper}>{title}</a>
+    </h3>
+
+    <!-- Authors -->
+    <div class="text-gray-600 text-sm leading-relaxed">
+      {authors.join(', ')}
+    </div>
+
+    <!-- Venue & Year -->
+    <div class="flex items-center flex-wrap gap-2 text-sm text-gray-500">
+      <span class="font-medium text-gray-800">{venue}</span>
+      <span>·</span>
+      <span>{year}</span>
+
+    </div>
+    <Labels topics={topics} />
+    <!-- Links -->
+    {links && Object.keys(links).length > 0 && (
+      <div class="flex flex-wrap gap-3 pt-1">
+        {Object.entries(links).map(([key, url]) => {
+          if (!url || url === '#') return null;
+          const Icon = iconMap[key] || ExternalLink;
+          return (
+            <a
+              href={url}
+              target="_blank"
+              class="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium text-gray-600 border border-gray-200 rounded-md hover:text-blue-600 hover:border-blue-200 hover:bg-blue-50 transition-all"
+            >
+              <Icon className="w-3.5 h-3.5" />
+              {formatLabel(key)}
+            </a>
+          );
+        })}
+      </div>
+    )}
+  </div>
+</article>

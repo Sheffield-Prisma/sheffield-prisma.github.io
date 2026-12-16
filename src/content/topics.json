@@ -1,0 +1,26 @@
+[
+  {
+    "id": "geospatial-ai",
+    "title": "Geospatial AI & Earth Observation",
+    "description": "Developing computer vision methods for satellite and aerial imagery, including image understanding, semantic segmentation, representation learning and multi-modal Earth observation.",
+    "objective": "A road or field can look different across sensors and seasons. We study how to combine observations at different resolutions and learn representations that transfer between regions."
+  },
+  {
+    "id": "open-world-learning",
+    "title": "Open-World & Data-Efficient Learning",
+    "description": "Developing visual learning methods that generalise beyond predefined categories and limited training data, including open-set recognition, few-shot learning and self-supervised representation learning.",
+    "objective": "An unfamiliar crop may be mistaken for a known class. We explore how models can flag unfamiliar examples and learn new categories from a small number of labelled observations."
+  },
+  {
+    "id": "uav-agriculture",
+    "title": "UAV Vision & Precision Agriculture",
+    "description": "Applying aerial computer vision and machine learning to agricultural monitoring, crop analysis, livestock observation and data-driven farming.",
+    "objective": "Growth stages, shadows and flight height change the appearance of farms. We study how repeated observations can support consistent crop classification and mapping of individual plants."
+  },
+  {
+    "id": "forest-environment",
+    "title": "Forest & Environmental Monitoring",
+    "description": "Using geospatial intelligence for forest mapping, species recognition, biodiversity analysis and environmental change monitoring.",
+    "objective": "Overlapping crowns make individual trees difficult to distinguish. We investigate how to map canopy boundaries, recognise species and distinguish seasonal variation from longer-term changes in forest cover."
+  }
+]

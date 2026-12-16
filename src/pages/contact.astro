@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getEntry } from 'astro:content';
+const pi = await getEntry('team', 'santos');
+if (!pi?.data.email || !pi.data.website) throw new Error('Missing PI contact details');
+const {name, email, website} = pi.data;
+---
+<Layout title="Contact">
+  <div class="grid gap-10 md:grid-cols-2 text-gray-600 leading-8">
+    <address class="not-italic">
+      <strong class="text-gray-900">PRISMA Lab</strong><br />
+      School of Computer Science<br />
+      University of Sheffield<br />
+      Regent Court<br />
+      211 Portobello<br />
+      Sheffield S1 4DP<br />
+      United Kingdom
+    </address>
+    <div>
+      <h2 class="font-bold text-gray-900">Principal Investigator</h2>
+      <p>{name}</p>
+      <a class="block text-blue-600 hover:underline" href={`mailto:${email}`}>{email}</a>
+      <a class="text-blue-600 hover:underline" href={website}>University of Sheffield profile</a>
+    </div>
+  </div>
+</Layout>

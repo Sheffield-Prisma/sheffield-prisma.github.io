@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TeamCard from '../components/TeamCard.astro';
+import { groups } from '../config';
+import { getCollection } from 'astro:content';
+const team = await getCollection('team');
+---
+<Layout title="People">
+  {groups.map(group => {
+    const members = team.filter(person => person.data.group === group);
+    return members.length > 0 && (
+      <section class="mb-12">
+        <h2 class="text-2xl font-bold mb-8">{group}</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {members.map(member => <TeamCard member={member} />)}
+        </div>
+      </section>
+    );
+  })}
+</Layout>

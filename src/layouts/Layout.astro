@@ -1,0 +1,70 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import { SITE } from '../config';
+
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = SITE.description } = Astro.props;
+const pageTitle = title ? `${title} | ${SITE.labName}` : `${SITE.labName} - ${SITE.university}`;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(SITE.hero.image.src, Astro.site);
+const detail = Astro.url.pathname.startsWith('/research/') && Astro.url.pathname.split('/').filter(Boolean).length > 1;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self';" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <link rel="canonical" href={canonical} />
+    <title>{pageTitle}</title>
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonical} />
+    <meta property="twitter:title" content={pageTitle} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={ogImage} />
+
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <Header />
+    <main class="flex-grow" data-pagefind-body>
+      {title === 'Home' ? <slot /> : (
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <nav aria-label="Breadcrumb" class="text-sm text-gray-500 mb-10">
+            <a class="hover:underline" href="/">Home</a> /
+            {detail && <a class="hover:underline" href="/research/"> Research / </a>}
+            <span aria-current="page">{title}</span>
+          </nav>
+          <h1 class="text-4xl font-bold text-gray-900 mb-8">{title}</h1>
+          <slot />
+        </div>
+      )}
+    </main>
+    <footer class="border-t border-gray-100 py-8 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-4 text-center text-gray-600 text-sm space-y-2">
+        <p>© {new Date().getFullYear()} PRISMA Lab · School of Computer Science · University of Sheffield</p>
+        <a href="https://github.com/fjd2004711/scholar-lite" class="hover:underline">Built with Scholar-Lite</a>
+      </div>
+    </footer>
+  </body>
+</html>

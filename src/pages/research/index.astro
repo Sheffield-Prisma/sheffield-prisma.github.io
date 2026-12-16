@@ -1,0 +1,17 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Topics from '../../components/Topics.astro';
+import funding from '../../content/funding.json';
+---
+<Layout title="Research">
+  <Topics />
+  <h2 class="mt-16 mb-4 text-2xl font-bold">Research Funding</h2>
+  <ul class="divide-y divide-gray-100">
+    {funding.map(grant => (
+      <li class="py-5">
+        <h3 class="font-semibold">{grant.title}</h3>
+        <p class="mt-2 text-gray-600 text-sm">{grant.funder} · {grant.period} · {grant.role}</p>
+      </li>
+    ))}
+  </ul>
+</Layout>
