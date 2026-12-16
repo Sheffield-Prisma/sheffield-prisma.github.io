@@ -1,0 +1,23 @@
+---
+import { FileText, ExternalLink } from 'lucide-react';
+import GitHubMark from '../assets/mark-github-16.svg';
+
+interface Props { kind: string; href?: string }
+const { kind, href } = Astro.props;
+const code = kind === 'code';
+const Icon = kind === 'paper' || kind === 'pdf' ? FileText : ExternalLink;
+const label = kind === 'pdf' ? 'PDF' : kind[0].toUpperCase() + kind.slice(1);
+// Only reviewed repositories are added to the BibTeX code field.
+const visible = href && href !== '#' && (!code || /^https:\/\/github\.com\/[\w-]+\/[\w.-]+\/?$/.test(href));
+---
+{visible && (
+  <a
+    href={href}
+    target="_blank"
+    rel={code ? 'noopener noreferrer' : undefined}
+    class="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium text-gray-600 border border-gray-200 rounded-md hover:text-blue-600 hover:border-blue-200 hover:bg-blue-50 transition-all"
+  >
+    {code ? <GitHubMark class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true" /> : <Icon className="w-3.5 h-3.5" />}
+    {label}
+  </a>
+)}

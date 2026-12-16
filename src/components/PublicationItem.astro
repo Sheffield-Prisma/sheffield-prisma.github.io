@@ -1,13 +1,11 @@
 ---
-import { FileText, CodeXml, ExternalLink } from 'lucide-react';
+import PublicationLink from './PublicationLink.astro';
 import Labels from './Labels.astro';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props { entry: CollectionEntry<'publications'> }
 const { entry } = Astro.props;
 const { title, authors, year, venue, links, topics } = entry.data;
-const iconMap: Record<string, typeof FileText> = { pdf: FileText, code: CodeXml, paper: FileText };
-const formatLabel = (key: string) => key === 'pdf' ? 'PDF' : key[0].toUpperCase() + key.slice(1);
 ---
 <article id={entry.id} data-topics={topics.join(' ')} class="scroll-mt-24 py-8 border-b border-gray-100 last:border-0 group target:bg-blue-50/40">
   <div class="flex-grow space-y-2">
@@ -32,20 +30,9 @@ const formatLabel = (key: string) => key === 'pdf' ? 'PDF' : key[0].toUpperCase(
     <!-- Links -->
     {links && Object.keys(links).length > 0 && (
       <div class="flex flex-wrap gap-3 pt-1">
-        {Object.entries(links).map(([key, url]) => {
-          if (!url || url === '#') return null;
-          const Icon = iconMap[key] || ExternalLink;
-          return (
-            <a
-              href={url}
-              target="_blank"
-              class="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium text-gray-600 border border-gray-200 rounded-md hover:text-blue-600 hover:border-blue-200 hover:bg-blue-50 transition-all"
-            >
-              <Icon className="w-3.5 h-3.5" />
-              {formatLabel(key)}
-            </a>
-          );
-        })}
+        {Object.entries(links).map(([kind, href]) => (
+          <PublicationLink kind={kind} href={href} />
+        ))}
       </div>
     )}
   </div>

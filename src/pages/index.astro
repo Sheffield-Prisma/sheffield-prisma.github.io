@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { publications } from '../papers';
+import PublicationLink from '../components/PublicationLink.astro';
 import Labels from '../components/Labels.astro';
 import Topics from '../components/Topics.astro';
 import { Image } from 'astro:assets';
@@ -93,6 +94,7 @@ const papers = (await publications())
             <p class="text-sm text-gray-500">{data.year} · {data.venue}</p>
             <h3 class="text-lg font-bold hover:text-blue-600"><a href={`/publications/#${id}`}>{data.title}</a></h3>
             <Labels topics={data.topics} />
+            <PublicationLink kind="code" href={data.links.code} />
           </article>
         ))}
       </div>
