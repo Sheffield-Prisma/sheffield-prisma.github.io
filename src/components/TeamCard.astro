@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 interface Props { member: CollectionEntry<'team'> }
-const { name, role, avatar, institution, email, website, research, github, googleScholar } = Astro.props.member.data;
+const { name, role, avatar, department, institution, email, website, research, github, googleScholar } = Astro.props.member.data;
 const names = name.replace(/^(Dr|Prof)\.? /, '').split(' ');
 const initials = names[0][0] + names[names.length - 1][0];
 const links = { Profile: website, Research: research, GitHub: github, 'Google Scholar': googleScholar };
@@ -13,6 +13,7 @@ const links = { Profile: website, Research: research, GitHub: github, 'Google Sc
   </div>
   <h3 class="text-lg font-bold">{name}</h3>
   <p class="my-2 text-sm rounded-full px-3 py-1 text-blue-700 bg-blue-50 border border-blue-100">{role}</p>
+  {department && <p class="text-sm text-gray-600">{department}</p>}
   <p class="text-sm text-gray-600">{institution}</p>
   {email && <a class="text-blue-600 hover:underline my-2" href={`mailto:${email}`}>{email}</a>}
   <div class="flex gap-3 flex-wrap justify-center">

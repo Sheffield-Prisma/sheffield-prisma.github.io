@@ -3,7 +3,9 @@ import Layout from '../layouts/Layout.astro';
 import TeamCard from '../components/TeamCard.astro';
 import { groups } from '../config';
 import { getCollection } from 'astro:content';
-const team = await getCollection('team');
+const team = (await getCollection('team')).sort(
+  (a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name)
+);
 ---
 <Layout title="People">
   {groups.map(group => {

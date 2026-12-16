@@ -1,0 +1,8 @@
+---
+name: Yuchen Wang
+group: Research Staff
+order: 2
+role: Research Assistant
+institution: University of Sheffield
+department: School of Computer Science
+---
