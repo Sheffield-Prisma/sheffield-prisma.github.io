@@ -7,8 +7,8 @@ const { name, role, avatar, department, institution, email, website, googleSchol
 const names = name.replace(/^(Dr|Prof)\.? /, '').split(' ');
 const initials = names[0][0] + names[names.length - 1][0];
 const actions = [
-  { label: 'University Staff Profile', href: website, icon: Landmark },
-  { label: 'Google Scholar', href: googleScholar, icon: GraduationCap },
+  { label: 'Profile', href: website, icon: Landmark },
+  { label: 'Scholar', href: googleScholar, icon: GraduationCap },
   { label: 'Email', href: email && `mailto:${email}`, icon: Mail },
 ].filter(action => action.href);
 ---

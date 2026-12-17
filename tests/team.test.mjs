@@ -46,7 +46,10 @@ test('Team cards show the correct roles and only supported actions', () => {
   assert.match(cards[0], />Senior Lecturer in Computer Vision</);
   assert.doesNotMatch(cards[1], /<img/);
   assert.match(cards[1], />MG</);
-  assert.match(cards[2], />Research Assistant<.*>School of Geography and Planning<.*>University of Sheffield</s);
+  assert.deepEqual([...cards[2].matchAll(/<p\b[^>]*>(.*?)<\/p>/gs)].map(match => match[1]),
+    ['Research Assistant', 'University of Sheffield']);
+  assert.ok(cards[2].includes('href="mailto:yuchen.wang@sheffield.ac.uk"'));
+  assert.ok(cards[4].includes('href="mailto:scai27@sheffield.ac.uk"'));
   for (const card of cards) {
     const actions = [...card.matchAll(/<a\b([^>]*)>(.*?)<\/a>/gs)];
     assert.ok(actions.length <= 3);
@@ -56,7 +59,7 @@ test('Team cards show the correct roles and only supported actions', () => {
       if (label === 'Email') {
         assert.match(attrs, /href="mailto:[^"]+@sheffield\.ac\.uk"/i);
       } else {
-        assert.ok(['University Staff Profile', 'Google Scholar'].includes(label));
+        assert.ok(['Profile', 'Scholar'].includes(label));
         assert.match(attrs, /target="_blank"/);
         assert.match(attrs, /rel="noopener noreferrer"/);
       }

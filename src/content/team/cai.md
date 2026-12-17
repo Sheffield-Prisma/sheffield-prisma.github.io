@@ -4,4 +4,5 @@ group: PhD Students
 order: 2
 role: PhD Student
 institution: University of Sheffield
+email: scai27@sheffield.ac.uk
 ---
