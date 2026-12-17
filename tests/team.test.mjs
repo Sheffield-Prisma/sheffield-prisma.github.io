@@ -47,7 +47,8 @@ test('Team cards show the correct roles and only supported actions', () => {
   assert.doesNotMatch(cards[1], /<img/);
   assert.match(cards[1], />MG</);
   assert.deepEqual([...cards[2].matchAll(/<p\b[^>]*>(.*?)<\/p>/gs)].map(match => match[1]),
-    ['Research Assistant', 'University of Sheffield']);
+    ['Research Assistant', 'School of Geography and Planning', 'University of Sheffield']);
+  assert.match(cards[4], />School of Computer Science</);
   assert.ok(cards[2].includes('href="mailto:yuchen.wang@sheffield.ac.uk"'));
   assert.ok(cards[4].includes('href="mailto:scai27@sheffield.ac.uk"'));
   for (const card of cards) {
