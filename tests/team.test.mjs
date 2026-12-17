@@ -29,7 +29,7 @@ test('Team retains the four groups and seven members', () => {
     [...section.matchAll(/<h3[^>]*>(.*?)<\/h3>/g)].map(match => match[1]),
   ]), [
     ['Principal Investigator', ['Dr Jefersson Alex dos Santos']],
-    ['Research Staff', ['Dr Mingqi Gao', 'Yuchen Wang']],
+    ['Research Staff', ['Dr Mingqi Gao', 'Dr Yuchen Wang']],
     ['PhD Students', ['Xiaoqi Zhuang', 'Shixuan Cai']],
     ['Collaborators', ['Dr Robert Bryant', 'Dr Chris Bousfield']],
   ]);
@@ -39,4 +39,27 @@ test('old bookmarks redirect on static hosting', () => {
   const redirect = built('people/index.html');
   assert.match(redirect, /http-equiv="refresh" content="0;url=\/team\/"/i);
   assert.ok(redirect.includes(`rel="canonical" href="${url}"`));
+});
+
+test('Team cards show the correct roles and only supported actions', () => {
+  const cards = [...team.matchAll(/<article\b[^>]*>(.*?)<\/article>/gs)].map(match => match[1]);
+  assert.match(cards[0], />Senior Lecturer in Computer Vision</);
+  assert.doesNotMatch(cards[1], /<img/);
+  assert.match(cards[1], />MG</);
+  assert.match(cards[2], />Research Assistant<.*>School of Geography and Planning<.*>University of Sheffield</s);
+  for (const card of cards) {
+    const actions = [...card.matchAll(/<a\b([^>]*)>(.*?)<\/a>/gs)];
+    assert.ok(actions.length <= 3);
+    for (const [, attrs, body] of actions) {
+      const label = body.replace(/<[^>]+>/g, '').trim();
+      assert.match(body, /<svg/);
+      if (label === 'Email') {
+        assert.match(attrs, /href="mailto:[^"]+@sheffield\.ac\.uk"/i);
+      } else {
+        assert.ok(['University Staff Profile', 'Google Scholar'].includes(label));
+        assert.match(attrs, /target="_blank"/);
+        assert.match(attrs, /rel="noopener noreferrer"/);
+      }
+    }
+  }
 });

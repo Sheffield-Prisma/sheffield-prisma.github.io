@@ -7,4 +7,5 @@ institution: University of Sheffield
 department: School of Computer Science
 email: j.santos@sheffield.ac.uk
 website: https://sheffield.ac.uk/cs/people/academic/jefersson-alex-dos-santos
+googleScholar: https://scholar.google.com/citations?user=wXQnnTUAAAAJ
 ---

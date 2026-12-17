@@ -1,22 +1,39 @@
 ---
+import { GraduationCap, Landmark, Mail } from 'lucide-react';
 import type { CollectionEntry } from 'astro:content';
+
 interface Props { member: CollectionEntry<'team'> }
-const { name, role, avatar, department, institution, email, website, research, github, googleScholar } = Astro.props.member.data;
+const { name, role, avatar, department, institution, email, website, googleScholar } = Astro.props.member.data;
 const names = name.replace(/^(Dr|Prof)\.? /, '').split(' ');
 const initials = names[0][0] + names[names.length - 1][0];
-const links = { Profile: website, Research: research, GitHub: github, 'Google Scholar': googleScholar };
+const actions = [
+  { label: 'University Staff Profile', href: website, icon: Landmark },
+  { label: 'Google Scholar', href: googleScholar, icon: GraduationCap },
+  { label: 'Email', href: email && `mailto:${email}`, icon: Mail },
+].filter(action => action.href);
 ---
 <article class="group flex flex-col items-center text-center">
-  <div class="relative w-48 h-48 mb-4 rounded-xl overflow-hidden bg-gray-100 group-hover:shadow-lg transition-shadow">
+  <div class="size-48 mb-3 rounded-xl overflow-hidden bg-gray-100 group-hover:shadow-lg transition-shadow">
     {avatar ? <img src={avatar.src} alt={name} class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
       : <span aria-hidden="true" class="grid place-items-center h-full text-5xl font-semibold text-blue-700 bg-blue-50">{initials}</span>}
   </div>
   <h3 class="text-lg font-bold">{name}</h3>
-  <p class="my-2 text-sm rounded-full px-3 py-1 text-blue-700 bg-blue-50 border border-blue-100">{role}</p>
+  <p class="text-sm font-medium text-gray-800">{role}</p>
   {department && <p class="text-sm text-gray-600">{department}</p>}
-  <p class="text-sm text-gray-600">{institution}</p>
-  {email && <a class="text-blue-600 hover:underline my-2" href={`mailto:${email}`}>{email}</a>}
-  <div class="flex gap-3 flex-wrap justify-center">
-    {Object.entries(links).map(([label, href]) => href && <a class="text-sm text-blue-600 hover:underline" href={href}>{label}</a>)}
-  </div>
+  {institution && <p class="text-sm text-gray-600">{institution}</p>}
+  {actions.length > 0 && (
+    <footer class="mt-auto flex flex-wrap justify-center gap-1.5 pt-3">
+      {actions.map(({ label, href, icon: Icon }) => (
+        <a
+          href={href}
+          aria-label={`${label} — ${name}`}
+          {...(href?.startsWith('https:') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          class="inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-gray-200 px-2 py-1.5 text-xs font-medium text-gray-600 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+        >
+          <Icon className="size-3.5" aria-hidden="true" />
+          {label}
+        </a>
+      ))}
+    </footer>
+  )}
 </article>

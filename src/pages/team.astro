@@ -13,7 +13,7 @@ const team = (await getCollection('team')).sort(
     return members.length > 0 && (
       <section class="mb-12">
         <h2 class="text-2xl font-bold mb-8">{group}</h2>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="grid md:grid-cols-2 gap-8 max-w-4xl">
           {members.map(member => <TeamCard member={member} />)}
         </div>
       </section>

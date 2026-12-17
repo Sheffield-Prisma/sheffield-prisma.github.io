@@ -26,13 +26,11 @@ const team = defineCollection({
     order: z.number().int().positive().default(100),
     department: z.string().optional(),
     role: z.string().min(1),
-    institution: z.string(),
+    institution: z.string().optional(),
     avatar: image().optional(),
     email: z.string().email().optional(),
-    website: url.optional(),
-    research: url.optional(),
-    github: url.optional(),
-    googleScholar: url.optional(),
+    website: url.startsWith('https://sheffield.ac.uk/').optional(),
+    googleScholar: url.regex(/^https:\/\/scholar\.google\.com\/citations\?user=[\w-]+(&.*)?$/).optional(),
   }),
 });
 

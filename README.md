@@ -21,7 +21,7 @@ The [Team page](https://sheffield-prisma.github.io/team/) uses the four groups i
 - Edit `src/content/topics.json` in display order. Each entry needs a unique lowercase hyphenated ID, title, description and objective. A topic automatically gets a card, route, filter and sitemap entry. Give each topic at least one publication. When renaming IDs, also change the corresponding BibTeX topics.
 - Edit `src/content/funding.json` to change the title, funder, period or investigator role shown on Research. Update the postal address in `src/pages/contact.astro`.
 - For each new person, copy `src/content/team/santos.md` to a uniquely named Markdown file in the same directory. Replace the details and set `group` to `Research Staff`, `PhD Students` or `Collaborators`. Put the precise position in `role`. Research associates, assistants and postdoctoral researchers all use Research Staff. Only populated groups appear.
-- Optional person fields are `email`, `website` (profile), `research` (personal research page), `googleScholar` and `github` (absolute URLs), and `avatar` (relative image path such as `../../assets/portrait.jpg`). Missing photos show initials. The Contact page uses the PI email and profile from `santos.md`.
+- Optional person fields are `department`, `institution`, `email`, `website` (official Sheffield staff profile), `googleScholar` (verified personal citations URL), and `avatar` (relative image path such as `../../assets/portrait.jpg`). Missing photos show initials. The Contact page uses the PI email and profile from `santos.md`.
 
 ## Publications
 

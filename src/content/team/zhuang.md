@@ -4,5 +4,6 @@ group: PhD Students
 order: 1
 role: PhD Student
 institution: University of Sheffield
-github: https://github.com/XiaoqiZhuang
+department: School of Computer Science
+email: xzhuang5@sheffield.ac.uk
 ---
